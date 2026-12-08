@@ -1,4 +1,4 @@
-function CourseCard({ title, type, duration, author, image }) {
+function CourseCard({ title, type, duration, author, image, onOpen }) {
   return (
     <article className="relative aspect-5/3 w-full overflow-hidden rounded-[20px] border border-jelly-blue shadow-lg transition duration-300 hover:-translate-y-2 hover:shadow-xl">
       <img src={image} alt="" className="size-full object-cover" />
@@ -13,6 +13,13 @@ function CourseCard({ title, type, duration, author, image }) {
           <p className="text-right text-xs lg:text-base">By: {author}</p>
         </div>
       </div>
+
+      <button
+        type="button"
+        aria-label={`Open ${title}`}
+        onClick={onOpen}
+        className="absolute inset-0 size-full cursor-pointer"
+      />
     </article>
   );
 }

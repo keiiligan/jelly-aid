@@ -13,6 +13,7 @@ import Challenges from "./components/Challenges";
 import Quiz from "./components/Quiz";
 import Profile from "./components/Profile";
 import Camera from "./components/Camera";
+import CourseDetails from "./components/CourseDetails";
 import courses from "./data/courses";
 import questions from "./data/questions";
 
@@ -24,6 +25,8 @@ function App() {
   const [unlocked, setUnlocked] = useState(1);
   const [quizLevel, setQuizLevel] = useState(1);
   const [stars, setStars] = useState(0);
+  const [courseId, setCourseId] = useState(1);
+  const [doneLessons, setDoneLessons] = useState({});
 
   const search = searchText.trim().toLowerCase();
 
@@ -57,6 +60,27 @@ function App() {
     navigate("home");
   }
 
+  function openCourse(id) {
+    setCourseId(id);
+    navigate("course");
+  }
+
+  function getDone(course) {
+    return doneLessons[course.id] || [];
+  }
+
+  function getPercent(course) {
+    return Math.round((getDone(course).length / course.lessons.length) * 100);
+  }
+
+  function toggleLesson(name) {
+    const done = doneLessons[courseId] || [];
+    const updated = done.includes(name)
+      ? done.filter((item) => item !== name)
+      : [...done, name];
+    setDoneLessons({ ...doneLessons, [courseId]: updated });
+  }
+
   function startQuiz(level) {
     setQuizLevel(level);
     navigate("quiz");
@@ -66,6 +90,8 @@ function App() {
     setStars(stars + score);
     if (score >= 4 && quizLevel === unlocked) setUnlocked(unlocked + 1);
   }
+
+  const openedCourse = courses.find((course) => course.id === courseId);
 
   if (page === "signup")
     return <SignUpForm onSignUp={handleUser} onNavigate={navigate} />;
@@ -90,7 +116,7 @@ function App() {
 
       {page === "home" && (
         <>
-          <Hero courses={courses} />
+          <Hero courses={courses} onOpenCourse={openCourse} />
           <main className="relative pb-30 md:pb-10">
             <Waves />
             <WelcomeSearch
@@ -98,16 +124,31 @@ function App() {
               searchText={searchText}
               onSearchChange={setSearchText}
             />
-            <RecentCourses />
+            <RecentCourses
+              courses={[courses[2], courses[3], courses[5]]}
+              percent={getPercent(courses[3])}
+              onOpenCourse={openCourse}
+            />
             <CourseTabs
               courses={visibleCourses}
               activeTab={activeTab}
               isSearching={search !== ""}
               onTabChange={handleTabChange}
+              onOpenCourse={openCourse}
             />
             <TopMentors />
           </main>
         </>
+      )}
+
+      {page === "course" && (
+        <CourseDetails
+          course={openedCourse}
+          done={getDone(openedCourse)}
+          percent={getPercent(openedCourse)}
+          onToggleLesson={toggleLesson}
+          onNavigate={navigate}
+        />
       )}
 
       {page === "challenges" && (
@@ -120,6 +161,7 @@ function App() {
           stars={stars}
           courses={courses.slice(3, 7)}
           onLogout={handleLogout}
+          onOpenCourse={openCourse}
         />
       )}
 

@@ -8,6 +8,20 @@ const courses = [
     language: "FSL",
     isPopular: true,
     image: "pictures/Pic1.png",
+    about:
+      "PamiNOW is a short, friendly learning path for complete beginners in Filipino Sign Language (FSL). You will learn how to greet people, introduce yourself, talk about your family and use simple everyday phrases. Each lesson is built around real conversations so you can start signing with Deaf friends, classmates and family right away.",
+    learn: [
+      "Greetings and introducing yourself in FSL",
+      "Family members and people around you",
+      "Everyday phrases: please, thank you, sorry",
+      "Basic Deaf etiquette in the Philippines",
+    ],
+    lessons: [
+      { name: "Welcome to FSL", time: "5m" },
+      { name: "Greetings", time: "8m" },
+      { name: "My family", time: "9m" },
+      { name: "Everyday phrases", time: "8m" },
+    ],
   },
   {
     id: 2,
@@ -18,6 +32,21 @@ const courses = [
     language: "ASL",
     isPopular: false,
     image: "pictures/Pic2.png",
+    about:
+      "This diploma course takes you through the building blocks of American Sign Language. You will develop a broad vocabulary, understand how ASL grammar uses space, facial expression and word order, and practise holding longer conversations. It is ideal if you want a structured, certificate-backed path into ASL.",
+    learn: [
+      "ASL sentence structure and word order",
+      "Using space and facial grammar",
+      "Numbers, time and calendar signs",
+      "Holding a full conversation",
+    ],
+    lessons: [
+      { name: "Course overview", time: "10m" },
+      { name: "ASL grammar basics", time: "45m" },
+      { name: "Facial expressions", time: "40m" },
+      { name: "Numbers and time", time: "50m" },
+      { name: "Conversation practice", time: "60m" },
+    ],
   },
   {
     id: 3,
@@ -28,6 +57,20 @@ const courses = [
     language: "ASL",
     isPopular: true,
     image: "pictures/Pic3.png",
+    about:
+      "Deaf Awareness helps you understand the Deaf community, its culture and its history. You will learn practical communication tips, how to get someone's attention politely, and the first signs everyone should know such as HELLO, I LOVE YOU and NO.",
+    learn: [
+      "What Deaf culture is and why it matters",
+      "Polite ways to get attention",
+      "Communication tips for hearing people",
+      "Your first everyday signs",
+    ],
+    lessons: [
+      { name: "Introduction to Deaf culture", time: "20m" },
+      { name: "Communication tips", time: "25m" },
+      { name: "First signs", time: "30m" },
+      { name: "Myths and facts", time: "25m" },
+    ],
   },
   {
     id: 4,
@@ -38,6 +81,20 @@ const courses = [
     language: "ASL",
     isPopular: false,
     image: "pictures/Pic4.png",
+    about:
+      "Familiarise yourself with the basics of the American Sign Language alphabet and its rules with this free online course. This course covers the basics of ASL and is suitable for those who wish to become an ASL interpreter, communicate with other ASL users or simply learn more about Deaf culture and the community behind it. This easy-to-follow course teaches the basics of the ASL alphabet, grammar and sentence structure.",
+    learn: [
+      "The ASL manual alphabet (A to Z)",
+      "Fingerspelling names and places",
+      "Basic ASL grammar and sentence structure",
+      "Deaf culture and community",
+    ],
+    lessons: [
+      { name: "The ASL alphabet", time: "25m" },
+      { name: "Fingerspelling practice", time: "30m" },
+      { name: "Grammar basics", time: "35m" },
+      { name: "Sentence structure", time: "30m" },
+    ],
   },
   {
     id: 5,
@@ -48,6 +105,17 @@ const courses = [
     language: "FSL",
     isPopular: false,
     image: "pictures/Pic5.png",
+    about:
+      "Learning emergency phrases in Filipino Sign Language is crucial for effective communication during critical situations. This quick course teaches the signs you need to ask for help, describe pain and call for the right responders.",
+    learn: [
+      "Signs for HELP, PAIN and HOSPITAL",
+      "Calling for police or fire services",
+      "Describing where it hurts",
+    ],
+    lessons: [
+      { name: "Emergency signs", time: "2m" },
+      { name: "Practice dialogue", time: "2m" },
+    ],
   },
   {
     id: 6,
@@ -58,6 +126,18 @@ const courses = [
     language: "ASL",
     isPopular: false,
     image: "pictures/Pic6.png",
+    about:
+      "In this free sign language unit sample from our comprehensive ASL 1 course, you'll dive directly into the fundamentals of American Sign Language. This introductory module shows how individual signs come together into meaningful exchanges, giving you the initial tools you need to start engaging with the Deaf community.",
+    learn: [
+      "Introducing yourself",
+      "Asking simple questions",
+      "Common classroom signs",
+    ],
+    lessons: [
+      { name: "Hello and introductions", time: "4m" },
+      { name: "Questions", time: "3m" },
+      { name: "Classroom signs", time: "3m" },
+    ],
   },
   {
     id: 7,
@@ -68,6 +148,21 @@ const courses = [
     language: "ASL",
     isPopular: true,
     image: "pictures/Pic7.png",
+    about:
+      "Spell the Alphabet is a complete learning path for fingerspelling in American Sign Language. You will learn every handshape from A to Z, build speed and accuracy, and practise reading fingerspelling from other signers.",
+    learn: [
+      "Every handshape from A to Z",
+      "Spelling your name and common words",
+      "Reading fingerspelling",
+      "Building speed and accuracy",
+    ],
+    lessons: [
+      { name: "Letters A to G", time: "2h" },
+      { name: "Letters H to P", time: "2h 30m" },
+      { name: "Letters Q to Z", time: "2h 30m" },
+      { name: "Spelling words", time: "2h" },
+      { name: "Speed practice", time: "1h 30m" },
+    ],
   },
 ];
 

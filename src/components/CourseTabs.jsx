@@ -6,7 +6,7 @@ const tabs = ["Popular", "ASL", "FSL"];
 const arrowStyle =
   "absolute top-1/2 z-10 hidden size-11 -translate-y-1/2 cursor-pointer rounded-full bg-jelly-navy font-bold text-white shadow-lg transition hover:scale-110 md:block";
 
-function CourseTabs({ courses, activeTab, isSearching, onTabChange }) {
+function CourseTabs({ courses, activeTab, isSearching, onTabChange, onOpenCourse }) {
   const row = useRef(null);
 
   function slide(distance) {
@@ -67,6 +67,7 @@ function CourseTabs({ courses, activeTab, isSearching, onTabChange }) {
                 duration={course.duration}
                 author={course.author}
                 image={course.image}
+                onOpen={() => onOpenCourse(course.id)}
               />
             </div>
           ))}

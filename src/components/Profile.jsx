@@ -3,7 +3,7 @@ import CourseCard from "./CourseCard";
 const cardStyle = "rounded-[20px] bg-white p-5 shadow-md";
 const titleStyle = "text-xl font-bold text-[#3f66c4]";
 
-function Profile({ user, stars, courses, onLogout }) {
+function Profile({ user, stars, courses, onLogout, onOpenCourse }) {
   const information = [
     { label: "Email Address", value: user.email },
     { label: "Phone Number", value: "+63 987 198 8735" },
@@ -98,6 +98,7 @@ function Profile({ user, stars, courses, onLogout }) {
                   duration={course.duration}
                   author={course.author}
                   image={course.image}
+                  onOpen={() => onOpenCourse(course.id)}
                 />
               </div>
             ))}

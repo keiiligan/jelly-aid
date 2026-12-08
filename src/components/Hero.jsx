@@ -1,7 +1,7 @@
 import { useState } from "react";
 import CourseCard from "./CourseCard";
 
-function Hero({ courses }) {
+function Hero({ courses, onOpenCourse }) {
   const [active, setActive] = useState(0);
   const [previous, setPrevious] = useState(0);
 
@@ -58,6 +58,14 @@ function Hero({ courses }) {
         >
           Published by: {course.author}
         </p>
+        <button
+          type="button"
+          onClick={() => onOpenCourse(course.id)}
+          className="mt-4 animate-text-in cursor-pointer bg-white px-6 py-2 text-sm font-bold tracking-widest text-jelly-navy transition hover:bg-jelly-navy hover:text-white"
+          style={{ animationDelay: "1.2s" }}
+        >
+          SEE MORE
+        </button>
       </div>
 
       <div className="absolute bottom-18 left-6 flex gap-3 lg:left-12">
@@ -92,6 +100,7 @@ function Hero({ courses }) {
                 duration={item.duration}
                 author={item.author}
                 image={item.image}
+                onOpen={() => onOpenCourse(item.id)}
               />
             </div>
           ))}

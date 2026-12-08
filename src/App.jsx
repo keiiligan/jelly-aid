@@ -4,12 +4,15 @@ import BottomNav from "./components/BottomNav";
 import Hero from "./components/Hero";
 import Waves from "./components/Waves";
 import WelcomeSearch from "./components/WelcomeSearch";
-import CourseTabs from "./components/CourseTabs";
-import courses from "./data/courses";
 import RecentCourses from "./components/RecentCourses";
+import CourseTabs from "./components/CourseTabs";
 import TopMentors from "./components/TopMentors";
+import SignUpForm from "./components/SignUpForm";
+import courses from "./data/courses";
 
 function App() {
+  const [page, setPage] = useState("home");
+  const [user, setUser] = useState(null);
   const [searchText, setSearchText] = useState("");
   const [activeTab, setActiveTab] = useState("Popular");
 
@@ -29,14 +32,27 @@ function App() {
     setSearchText("");
   }
 
+  function navigate(newPage) {
+    setPage(newPage);
+    window.scrollTo(0, 0);
+  }
+
+  function handleUser(newUser) {
+    setUser(newUser);
+    navigate("home");
+  }
+
+  if (page === "signup")
+    return <SignUpForm onSignUp={handleUser} onNavigate={navigate} />;
+
   return (
     <div className="min-h-screen bg-jelly-light pb-20 md:pb-0">
-      <Navbar />
+      <Navbar page={page} onNavigate={navigate} />
       <Hero courses={courses} />
       <main className="relative pb-10">
         <Waves />
         <WelcomeSearch
-          userName="User"
+          userName={user ? user.name.split(" ")[0] : "User"}
           searchText={searchText}
           onSearchChange={setSearchText}
         />
@@ -49,7 +65,7 @@ function App() {
         />
         <TopMentors />
       </main>
-      <BottomNav />
+      <BottomNav onNavigate={navigate} />
     </div>
   );
 }

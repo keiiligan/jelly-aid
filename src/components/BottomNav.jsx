@@ -1,12 +1,12 @@
 const items = [
-  { page: "home", label: "Home", icon: "/pictures/icon-home.png" },
+  { page: "home", label: "Home", icon: "pictures/icon-home.png" },
   {
     page: "challenges",
     label: "Challenges",
-    icon: "/pictures/icon-challenges.png",
+    icon: "pictures/icon-challenges.png",
   },
-  { page: "camera", label: "Camera", icon: "/pictures/icon-camera.png" },
-  { page: "profile", label: "Profile", icon: "/pictures/icon-profile.png" },
+  { page: "camera", label: "Camera", icon: "pictures/icon-camera.png" },
+  { page: "profile", label: "Profile", icon: "pictures/icon-profile.png" },
 ];
 
 function BottomNav({ page, onNavigate }) {

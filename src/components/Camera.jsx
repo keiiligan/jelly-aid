@@ -35,7 +35,7 @@ function loadRecognizer() {
     "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@latest/wasm",
   ).then((vision) =>
     GestureRecognizer.createFromOptions(vision, {
-      baseOptions: { modelAssetPath: "/models/gesture_recognizer.task" },
+      baseOptions: { modelAssetPath: "models/gesture_recognizer.task" },
       runningMode: "VIDEO",
       numHands: 1,
     }),

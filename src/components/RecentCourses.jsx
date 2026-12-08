@@ -8,14 +8,14 @@ function RecentCourses() {
 
       <div className="mt-3 flex items-center justify-center gap-5 pb-4">
         <img
-          src="/pictures/Pic3.png"
+          src="pictures/Pic3.png"
           alt=""
           className={`${sideCard} -rotate-7`}
         />
 
         <article className="relative h-39 w-68 shrink-0 overflow-hidden rounded-[20px] border border-jelly-light shadow-lg">
           <img
-            src="/pictures/Pic4.png"
+            src="pictures/Pic4.png"
             alt=""
             className="size-full object-cover"
           />
@@ -37,7 +37,7 @@ function RecentCourses() {
         </article>
 
         <img
-          src="/pictures/Pic6.png"
+          src="pictures/Pic6.png"
           alt=""
           className={`${sideCard} rotate-7`}
         />

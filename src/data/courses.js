@@ -7,7 +7,7 @@ const courses = [
     author: "DAMOR",
     language: "FSL",
     isPopular: true,
-    image: "/pictures/Pic1.png",
+    image: "pictures/Pic1.png",
   },
   {
     id: 2,
@@ -17,7 +17,7 @@ const courses = [
     author: "Able Lingo ASL",
     language: "ASL",
     isPopular: false,
-    image: "/pictures/Pic2.png",
+    image: "pictures/Pic2.png",
   },
   {
     id: 3,
@@ -27,7 +27,7 @@ const courses = [
     author: "Jelly-Aid Academy",
     language: "ASL",
     isPopular: true,
-    image: "/pictures/Pic3.png",
+    image: "pictures/Pic3.png",
   },
   {
     id: 4,
@@ -37,7 +37,7 @@ const courses = [
     author: "Montessori Pro",
     language: "ASL",
     isPopular: false,
-    image: "/pictures/Pic4.png",
+    image: "pictures/Pic4.png",
   },
   {
     id: 5,
@@ -47,7 +47,7 @@ const courses = [
     author: "GG Learns FSL",
     language: "FSL",
     isPopular: false,
-    image: "/pictures/Pic5.png",
+    image: "pictures/Pic5.png",
   },
   {
     id: 6,
@@ -57,7 +57,7 @@ const courses = [
     author: "StartASL",
     language: "ASL",
     isPopular: false,
-    image: "/pictures/Pic6.png",
+    image: "pictures/Pic6.png",
   },
   {
     id: 7,
@@ -67,7 +67,7 @@ const courses = [
     author: "Jeuel Manrique",
     language: "ASL",
     isPopular: true,
-    image: "/pictures/Pic7.png",
+    image: "pictures/Pic7.png",
   },
 ];
 

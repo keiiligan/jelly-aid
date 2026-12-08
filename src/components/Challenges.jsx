@@ -43,7 +43,7 @@ function Challenges({ unlocked, onStart }) {
           {level.number}
           {level.number === unlocked && (
             <img
-              src="/pictures/starfish.png"
+              src="pictures/starfish.png"
               alt=""
               className="absolute -top-5 left-1/2 w-12 -translate-x-1/2 md:-top-8 md:w-20"
             />

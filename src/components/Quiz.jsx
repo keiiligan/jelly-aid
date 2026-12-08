@@ -53,7 +53,7 @@ function Quiz({ level, questions, onFinish, onExit }) {
             style={{ width: `${(answered / questions.length) * 100}%` }}
           />
         </div>
-        <img src="/pictures/starfish.png" alt="Score" className="w-10" />
+        <img src="pictures/starfish.png" alt="Score" className="w-10" />
         {score}
       </header>
 

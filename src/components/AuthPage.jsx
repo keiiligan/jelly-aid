@@ -14,7 +14,7 @@ function AuthPage({ mobileTitle, intro, onBack, children }) {
             JELLY-AID
           </p>
           <img
-            src="/pictures/jelly-pastel.png"
+            src="pictures/jelly-pastel.png"
             alt=""
             className="mx-auto -my-8 h-44 md:hidden"
           />
@@ -26,7 +26,7 @@ function AuthPage({ mobileTitle, intro, onBack, children }) {
           </h1>
           <div className="hidden text-center md:block">
             <img
-              src="/pictures/jelly-pastel.png"
+              src="pictures/jelly-pastel.png"
               alt=""
               className="mx-auto -mt-12 -mb-8 h-40"
             />

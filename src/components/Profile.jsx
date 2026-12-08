@@ -22,12 +22,12 @@ function Profile({ user, stars, courses, onLogout }) {
       <div className="space-y-4">
         <section className={`${cardStyle} text-center`}>
           <img
-            src="/pictures/cover.jpg"
+            src="pictures/cover.jpg"
             alt=""
             className="h-36 w-full rounded-xl object-cover md:h-48"
           />
           <img
-            src="/pictures/avatar.jpg"
+            src="pictures/avatar.jpg"
             alt="Profile"
             className="mx-auto -mt-16 size-32 rounded-full border-4 border-white object-cover md:-mt-22 md:size-44"
           />

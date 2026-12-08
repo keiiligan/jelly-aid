@@ -9,10 +9,10 @@ const links = [
 
 function Navbar({ page, user, onNavigate }) {
   return (
-    <header className="fixed inset-x-0 top-0 z-20 hidden h-20 items-center justify-between bg-jelly-indigo/70 px-6 text-white backdrop-blur-md md:flex lg:px-12">
-      <span className="font-logo text-4xl text-jelly-logo">JELLY-AID</span>
+    <header className="fixed inset-x-0 top-0 z-20 hidden h-16 items-center justify-between bg-jelly-indigo/70 px-6 text-white backdrop-blur-md md:flex lg:px-12">
+      <span className="font-logo text-3xl text-jelly-logo">JELLY-AID</span>
 
-      <nav className="flex items-center gap-5 font-bold lg:gap-8 lg:text-2xl">
+      <nav className="flex items-center gap-5 font-bold lg:gap-8 lg:text-lg">
         {links.map((link) => (
           <button
             key={link.page}
@@ -32,9 +32,9 @@ function Navbar({ page, user, onNavigate }) {
             className="cursor-pointer"
           >
             <img
-              src="/pictures/avatar.jpg"
+              src="pictures/avatar.jpg"
               alt=""
-              className="size-14 rounded-full border-2 border-white object-cover transition hover:scale-110"
+              className="size-11 rounded-full border-2 border-white object-cover transition hover:scale-110"
             />
           </button>
         ) : (

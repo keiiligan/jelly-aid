@@ -2,7 +2,7 @@ const questions = [
   {
     id: 1,
     question: "Translate this Sign Language",
-    image: "/pictures/hello-sign.png",
+    image: "pictures/hello-sign.png",
     options: ["HELLO", "HALLO", "HELLS", "BELLS"],
     answer: "HELLO",
   },

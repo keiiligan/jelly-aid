@@ -5,7 +5,7 @@ function TopMentors() {
 
       <div className="mt-2 flex items-center gap-3 rounded-xl bg-jelly-pale p-3.5">
         <img
-          src="/pictures/mentor.png"
+          src="pictures/mentor.png"
           alt="Ethan Elizalde"
           className="h-20 w-21 rounded-xl object-cover"
         />

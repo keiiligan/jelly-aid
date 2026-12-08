@@ -1,7 +1,14 @@
+import Navbar from "./components/Navbar";
+import BottomNav from "./components/BottomNav";
+import Hero from "./components/Hero";
+import courses from "./data/courses";
+
 function App() {
   return (
-    <div className="bg-[#aebee8]">
-      <h1 className="text-3xl font-bold">JELLY-AID</h1>
+    <div className="min-h-screen bg-jelly-light pb-20 md:pb-0">
+      <Navbar />
+      <Hero courses={courses} />
+      <BottomNav />
     </div>
   );
 }

@@ -11,6 +11,7 @@ import SignUpForm from "./components/SignUpForm";
 import LoginForm from "./components/LoginForm";
 import Challenges from "./components/Challenges";
 import Quiz from "./components/Quiz";
+import Profile from "./components/Profile";
 import courses from "./data/courses";
 import questions from "./data/questions";
 
@@ -50,6 +51,11 @@ function App() {
     navigate("home");
   }
 
+  function handleLogout() {
+    setUser(null);
+    navigate("home");
+  }
+
   function startQuiz(level) {
     setQuizLevel(level);
     navigate("quiz");
@@ -79,7 +85,7 @@ function App() {
 
   return (
     <div className="min-h-screen bg-jelly-light">
-      <Navbar page={page} onNavigate={navigate} />
+      <Navbar page={page} user={user} onNavigate={navigate} />
 
       {page === "home" && (
         <>
@@ -107,7 +113,16 @@ function App() {
         <Challenges unlocked={unlocked} onStart={startQuiz} />
       )}
 
-      {["camera", "profile"].includes(page) && (
+      {page === "profile" && (
+        <Profile
+          user={user}
+          stars={stars}
+          courses={courses.slice(3, 7)}
+          onLogout={handleLogout}
+        />
+      )}
+
+      {page === "camera" && (
         <p className="pt-40 text-center text-2xl font-bold">Coming soon!</p>
       )}
 

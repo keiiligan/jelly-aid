@@ -10,13 +10,18 @@ import TopMentors from "./components/TopMentors";
 import SignUpForm from "./components/SignUpForm";
 import LoginForm from "./components/LoginForm";
 import Challenges from "./components/Challenges";
+import Quiz from "./components/Quiz";
 import courses from "./data/courses";
+import questions from "./data/questions";
 
 function App() {
   const [page, setPage] = useState("home");
   const [user, setUser] = useState(null);
   const [searchText, setSearchText] = useState("");
   const [activeTab, setActiveTab] = useState("Popular");
+  const [unlocked, setUnlocked] = useState(1);
+  const [quizLevel, setQuizLevel] = useState(1);
+  const [stars, setStars] = useState(0);
 
   const search = searchText.trim().toLowerCase();
 
@@ -45,10 +50,32 @@ function App() {
     navigate("home");
   }
 
+  function startQuiz(level) {
+    setQuizLevel(level);
+    navigate("quiz");
+  }
+
+  function finishQuiz(score) {
+    setStars(stars + score);
+    if (score >= 4 && quizLevel === unlocked) setUnlocked(unlocked + 1);
+  }
+
   if (page === "signup")
     return <SignUpForm onSignUp={handleUser} onNavigate={navigate} />;
   if (page === "login")
     return <LoginForm onLogin={handleUser} onNavigate={navigate} />;
+  if (page === "quiz") {
+    return (
+      <Quiz
+        level={quizLevel}
+        questions={
+          quizLevel % 2 === 1 ? questions.slice(0, 5) : questions.slice(5)
+        }
+        onFinish={finishQuiz}
+        onExit={() => navigate("challenges")}
+      />
+    );
+  }
 
   return (
     <div className="min-h-screen bg-jelly-light">
@@ -77,10 +104,10 @@ function App() {
       )}
 
       {page === "challenges" && (
-        <Challenges unlocked={1} onStart={() => navigate("quiz")} />
+        <Challenges unlocked={unlocked} onStart={startQuiz} />
       )}
 
-      {["quiz", "camera", "profile"].includes(page) && (
+      {["camera", "profile"].includes(page) && (
         <p className="pt-40 text-center text-2xl font-bold">Coming soon!</p>
       )}
 

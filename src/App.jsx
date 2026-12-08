@@ -9,6 +9,7 @@ import CourseTabs from "./components/CourseTabs";
 import TopMentors from "./components/TopMentors";
 import SignUpForm from "./components/SignUpForm";
 import LoginForm from "./components/LoginForm";
+import Challenges from "./components/Challenges";
 import courses from "./data/courses";
 
 function App() {
@@ -34,7 +35,8 @@ function App() {
   }
 
   function navigate(newPage) {
-    setPage(newPage);
+    const needsAccount = newPage === "profile" && !user;
+    setPage(needsAccount ? "signup" : newPage);
     window.scrollTo(0, 0);
   }
 
@@ -49,26 +51,40 @@ function App() {
     return <LoginForm onLogin={handleUser} onNavigate={navigate} />;
 
   return (
-    <div className="min-h-screen bg-jelly-light pb-20 md:pb-0">
+    <div className="min-h-screen bg-jelly-light">
       <Navbar page={page} onNavigate={navigate} />
-      <Hero courses={courses} />
-      <main className="relative pb-10">
-        <Waves />
-        <WelcomeSearch
-          userName={user ? user.name.split(" ")[0] : "User"}
-          searchText={searchText}
-          onSearchChange={setSearchText}
-        />
-        <RecentCourses />
-        <CourseTabs
-          courses={visibleCourses}
-          activeTab={activeTab}
-          isSearching={search !== ""}
-          onTabChange={handleTabChange}
-        />
-        <TopMentors />
-      </main>
-      <BottomNav onNavigate={navigate} />
+
+      {page === "home" && (
+        <>
+          <Hero courses={courses} />
+          <main className="relative pb-30 md:pb-10">
+            <Waves />
+            <WelcomeSearch
+              userName={user ? user.name.split(" ")[0] : "User"}
+              searchText={searchText}
+              onSearchChange={setSearchText}
+            />
+            <RecentCourses />
+            <CourseTabs
+              courses={visibleCourses}
+              activeTab={activeTab}
+              isSearching={search !== ""}
+              onTabChange={handleTabChange}
+            />
+            <TopMentors />
+          </main>
+        </>
+      )}
+
+      {page === "challenges" && (
+        <Challenges unlocked={1} onStart={() => navigate("quiz")} />
+      )}
+
+      {["quiz", "camera", "profile"].includes(page) && (
+        <p className="pt-40 text-center text-2xl font-bold">Coming soon!</p>
+      )}
+
+      <BottomNav page={page} onNavigate={navigate} />
     </div>
   );
 }

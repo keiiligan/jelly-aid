@@ -12,6 +12,7 @@ import LoginForm from "./components/LoginForm";
 import Challenges from "./components/Challenges";
 import Quiz from "./components/Quiz";
 import Profile from "./components/Profile";
+import Camera from "./components/Camera";
 import courses from "./data/courses";
 import questions from "./data/questions";
 
@@ -122,9 +123,7 @@ function App() {
         />
       )}
 
-      {page === "camera" && (
-        <p className="pt-40 text-center text-2xl font-bold">Coming soon!</p>
-      )}
+      {page === "camera" && <Camera />}
 
       <BottomNav page={page} onNavigate={navigate} />
     </div>

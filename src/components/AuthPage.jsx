@@ -31,7 +31,10 @@ function AuthPage({ mobileTitle, intro, onBack, children }) {
               className="mx-auto -mt-12 -mb-8 h-40"
             />
             <h1 className="font-logo text-4xl">
-              Welcome to <span className="text-jelly-indigo">JELLY-AID !</span>
+              Welcome to{" "}
+              <span className="whitespace-nowrap text-jelly-indigo">
+                JELLY-AID !
+              </span>
             </h1>
             <p className="text-sm font-bold text-jelly-navy">{intro}</p>
           </div>

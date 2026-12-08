@@ -8,6 +8,7 @@ import RecentCourses from "./components/RecentCourses";
 import CourseTabs from "./components/CourseTabs";
 import TopMentors from "./components/TopMentors";
 import SignUpForm from "./components/SignUpForm";
+import LoginForm from "./components/LoginForm";
 import courses from "./data/courses";
 
 function App() {
@@ -44,6 +45,8 @@ function App() {
 
   if (page === "signup")
     return <SignUpForm onSignUp={handleUser} onNavigate={navigate} />;
+  if (page === "login")
+    return <LoginForm onLogin={handleUser} onNavigate={navigate} />;
 
   return (
     <div className="min-h-screen bg-jelly-light pb-20 md:pb-0">
